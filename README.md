@@ -1,0 +1,3 @@
+# Veltrix Portal — prévia PWA
+Publique os arquivos desta pasta na raiz de um repositório GitHub, habilite Settings > Pages > Deploy from a branch > main / root. Abra o endereço HTTPS no Chrome Android e use Instalar aplicativo.
+Esta versão é somente interface. Não inclui backend OAuth2 nem operações reais. Os endpoints /login, /api/me e /api/pass são contratos propostos, não implementados. Não publique fontes privados, tokens ou bancos. A imagem original é usada como banner integral, incluindo seu texto de evento antigo. O painel ADM é apenas uma prévia visual; autorização real deve ser aplicada no backend. Nenhuma alteração no servidor é necessária para testar.
