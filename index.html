@@ -1,1 +1,83 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080f1c"><link rel="manifest" href="manifest.json"><title>Veltrix PVE+</title><style>*{box-sizing:border-box}body{margin:0;background:#080f1c;color:#e9f3ff;font:16px system-ui}header,main{max-width:1100px;margin:auto;padding:20px}header{display:flex;align-items:center;justify-content:space-between;gap:12px}h1,h2{color:#75dfff}button,a.btn{background:#17344c;color:white;border:1px solid #397a9b;border-radius:10px;padding:12px;text-decoration:none;cursor:pointer;font:inherit}button:disabled{opacity:.5;cursor:default}.hero{min-height:260px;background:linear-gradient(90deg,#080f1c 10%,#080f1c99 45%,transparent),url(mascote.webp) center right/cover;border-radius:20px;padding:30px;display:flex;flex-direction:column;justify-content:center}.hero h1{font-size:clamp(30px,6vw,64px);margin:0}nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.tile{background:#111e30;border:1px solid #253c54;border-radius:14px;padding:20px;text-align:left;min-height:110px}.tile strong{display:block;color:#e9c77d;font-size:18px;margin-bottom:8px}small,p{color:#a9bbcf}#detail{background:#111e30;padding:20px;border-radius:14px;margin-top:16px}input{background:#080f1c;color:white;border:1px solid #397a9b;padding:10px;border-radius:8px;width:100%}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style><header><strong>VELTRIX PVE+</strong><button id="login">Entrar com Discord</button></header><main><section class="hero"><h1>VELTRIX PVE+</h1><p>Seu mundo. Sua evolução. Sua aventura.</p></section><p id="status">Modo prévia — servidor não conectado.</p><nav><button data-tab="public">Comunidade</button><button data-tab="player">Minha conta</button><button data-tab="admin">Painel ADM</button><button id="settings">Conexão</button></nav><div id="grid" class="grid"></div><section id="detail" hidden></section></main><script src="app.js"></script></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#070b13">
+  <meta name="description" content="Portal oficial Veltrix PVE+ — comunidade, eventos, ranking e serviços do servidor Palworld.">
+  <meta name="color-scheme" content="dark">
+  <title>VELTRIX PVE+ | Portal Oficial</title>
+  <link rel="icon" href="./assets/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Veltrix PVE+ início"><span class="brand-mark">V</span><span><b>VELTRIX</b><small>PVE<span>+</span></small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a class="active" href="#inicio">Início</a><a href="#servidor">Servidor</a><a href="#ranking">Ranking</a><a href="#recursos">Recursos</a><a href="#vip">VIP</a><a href="#regras">Regras</a>
+    </nav>
+    <a class="discord-login" id="loginButton" href="#conta"><span class="discord-dot">◈</span> Entrar com Discord</a>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <div class="eyebrow"><i></i> PORTAL OFICIAL · PALWORLD</div>
+        <h1>SEU MUNDO.<br><em>SUA EVOLUÇÃO.</em></h1>
+        <p class="hero-lead">Uma comunidade, infinitas possibilidades. Acompanhe sua jornada, conquiste recompensas e faça história na Veltrix.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#conta">ACESSAR PORTAL <span>↗</span></a><a class="btn btn-ghost" id="discordInvite" href="#discord">COMUNIDADE DISCORD</a></div>
+        <div class="hero-proof"><span class="pulse"></span><span id="heroStatus">STATUS DO SERVIDOR: <b>AGUARDANDO CONEXÃO</b></span></div>
+      </div>
+      <div class="hero-art"><div class="art-ring"></div><img src="./assets/mascote-veltrix.png" alt="Mascote oficial Veltrix: guerreira futurista de cabelo prateado e armadura preta e azul"><div class="art-label"><span>UNIDADE VELTRIX</span><b>EVOLUA ALÉM</b></div></div>
+      <div class="hero-bottom"><span>01 / EXPERIÊNCIA VELTRIX</span><span>EXPLORAR · EVOLUIR · CONQUISTAR</span></div>
+    </section>
+
+    <section class="status-strip" id="servidor">
+      <div class="section-kicker">CENTRAL DE OPERAÇÕES</div><div class="status-grid">
+        <article class="status-card"><span class="status-icon">◉</span><div><small>ESTADO DO SERVIDOR</small><strong id="serverState">INDISPONÍVEL</strong></div></article>
+        <article class="status-card"><span class="status-icon">♙</span><div><small>JOGADORES ONLINE</small><strong id="playersOnline">—</strong></div></article>
+        <article class="status-card"><span class="status-icon">⌁</span><div><small>ENDEREÇO DE CONEXÃO</small><strong id="serverAddress">NÃO CONFIGURADO</strong></div></article>
+        <article class="status-card"><span class="status-icon">⟳</span><div><small>ÚLTIMA ATUALIZAÇÃO</small><strong id="lastUpdate">AGUARDANDO API</strong></div></article>
+      </div>
+      <p class="data-note" id="statusNote">Os indicadores serão exibidos somente após conexão com o backend oficial. Nenhum dado fictício é apresentado.</p>
+    </section>
+
+    <section class="section-block" id="ranking">
+      <div class="section-head"><div><div class="section-kicker">OS MAIS LENDÁRIOS</div><h2>RANKING <em>SHINY</em></h2></div><span class="section-index">02 — COMPETIÇÃO</span></div>
+      <div class="feature-panel ranking-panel"><div class="feature-copy"><div class="mini-tag">TEMPORADA OFICIAL</div><h3>CAÇADORES DE<br><em>BOSSES SHINY</em></h3><p>As maiores conquistas da comunidade em um só lugar. Consulte posições, pontuação e progresso quando os dados oficiais estiverem conectados.</p><span class="coming-line">DADOS REAIS · INTEGRAÇÃO PENDENTE</span></div><div class="ranking-visual"><div class="rank-emblem">✦</div><div class="rank-lines"><i></i><i></i><i></i><i></i></div><span>HALL DA FAMA</span></div></div>
+      <div class="empty-state" id="rankingState"><span>✧</span><b>Ranking aguardando sincronização</b><small>O ranking será carregado do sistema existente do Discord.</small></div>
+    </section>
+
+    <section class="section-block" id="recursos">
+      <div class="section-head"><div><div class="section-kicker">SEU PRÓXIMO NÍVEL COMEÇA AQUI</div><h2>ECOSSISTEMA <em>VELTRIX</em></h2></div><span class="section-index">03 — EXPERIÊNCIA</span></div>
+      <div class="feature-grid">
+        <article class="feature-card"><div class="card-symbol">⌬</div><span>01 / EVOLUÇÃO</span><h3>LABORATÓRIO</h3><p>Consulte seus Pals elegíveis e evolua usando o motor oficial de evolução.</p><b>INTEGRAÇÃO EM PREPARAÇÃO</b></article>
+        <article class="feature-card"><div class="card-symbol">◉</div><span>02 / SORTE</span><h3>ROLETA VELTRIX</h3><p>Prêmios, giros e histórico vinculados ao mesmo sistema de sorteio do Discord.</p><b>INTEGRAÇÃO EM PREPARAÇÃO</b></article>
+        <article class="feature-card"><div class="card-symbol">◇</div><span>03 / RECOMPENSAS</span><h3>PASSE VELTRIX</h3><p>Acompanhe progresso, recompensas liberadas e resgates da temporada.</p><b>INTEGRAÇÃO EM PREPARAÇÃO</b></article>
+        <article class="feature-card"><div class="card-symbol">▣</div><span>04 / COLEÇÃO</span><h3>INVENTÁRIO VIRTUAL</h3><p>Centralize recompensas e acompanhe cada etapa da entrega no jogo.</p><b>INTEGRAÇÃO EM PREPARAÇÃO</b></article>
+      </div>
+    </section>
+
+    <section class="section-block vip-section" id="vip">
+      <div class="section-head"><div><div class="section-kicker">VANTAGENS DA COMUNIDADE</div><h2>PLANOS <em>VIP</em></h2></div><span class="section-index">04 — BENEFÍCIOS</span></div>
+      <p class="section-intro">Conheça os planos disponíveis. Benefícios e disponibilidade serão confirmados pela configuração oficial antes da ativação de compras.</p>
+      <div class="vip-grid">
+        <article class="vip-card vip-blue"><div class="vip-top"><span>01 / AZUL</span><b>VIP 1</b></div><div class="vip-price">R$ 15 <small>/ mensal</small></div><div class="vip-alt">R$ 40 <small>/ trimestral</small></div><p>Consulte os benefícios oficiais antes de contratar.</p><span class="vip-state">CONFIGURAÇÃO A VALIDAR</span></article>
+        <article class="vip-card vip-red"><div class="vip-top"><span>02 / VERMELHO</span><b>VIP 2</b></div><div class="vip-price">R$ 25 <small>/ mensal</small></div><div class="vip-alt">R$ 70 <small>/ trimestral</small></div><p>Consulte os benefícios oficiais antes de contratar.</p><span class="vip-state">CONFIGURAÇÃO A VALIDAR</span></article>
+        <article class="vip-card vip-gold"><div class="vip-top"><span>03 / DOURADO</span><b>VIP 3</b></div><div class="vip-price">R$ 35 <small>/ mensal</small></div><div class="vip-alt">R$ 100 <small>/ trimestral</small></div><p>Consulte os benefícios oficiais antes de contratar.</p><span class="vip-state">CONFIGURAÇÃO A VALIDAR</span></article>
+      </div>
+    </section>
+
+    <section class="section-block account-section" id="conta"><div class="account-card"><div class="account-orbit">V</div><div><div class="section-kicker">ÁREA DO JOGADOR</div><h2>SUA JORNADA<br><em>CONTINUA AQUI.</em></h2><p>Entre com sua conta Discord já vinculada ao personagem Palworld. O portal não cria um cadastro paralelo.</p><a class="btn btn-primary" id="accountLogin" href="#login">ENTRAR COM DISCORD <span>↗</span></a><small id="authHint">O login será habilitado após configurar o endereço HTTPS do backend.</small></div></div></section>
+
+    <section class="section-block rules-section" id="regras"><div class="section-head"><div><div class="section-kicker">JOGUE LIMPO · JOGUE JUNTO</div><h2>CÓDIGO <em>VELTRIX</em></h2></div><span class="section-index">05 — COMUNIDADE</span></div><div class="rules-row"><div><b>01</b><span>Respeite todos os jogadores.</span></div><div><b>02</b><span>Preserve a experiência PVE da comunidade.</span></div><div><b>03</b><span>Não utilize exploits ou ferramentas proibidas.</span></div><div><b>04</b><span>Siga as orientações oficiais da equipe.</span></div></div><p class="data-note">Esta é uma apresentação resumida; consulte as regras oficiais no Discord antes de jogar.</p></section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#inicio"><span class="brand-mark">V</span><span><b>VELTRIX</b><small>PVE<span>+</span></small></span></a><p>SEU MUNDO. SUA EVOLUÇÃO. SUA HISTÓRIA.</p><small>© <span id="year"></span> VELTRIX PVE+ · PORTAL DA COMUNIDADE</small></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./config.js"></script><script src="./app.js"></script>
+</body></html>

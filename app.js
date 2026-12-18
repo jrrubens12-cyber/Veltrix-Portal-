@@ -1,1 +1,60 @@
-const groups={public:['Servidor online','Ranking Shiny','Eventos','VIP','Missões'],player:['Meu perfil','Amostras','Laboratório','Roleta','Loja de ovos','Passe Veltrix','Inventário e resgates','Ingressos','Meus planos','Histórico'],admin:['Jogadores online','Reinício seguro','Bosses','Pal Creator','NPC Creator','Enviar itens','Enviar ovos','VIP e amostras','Guardian e Playit','Backups','Avisos','Auditoria']};let api=localStorage.getItem('veltrix_api')||'',me=null;const $=id=>document.getElementById(id);function show(t){$('grid').replaceChildren();$('detail').hidden=true;for(const n of groups[t]){let b=document.createElement('button');b.className='tile';let s=document.createElement('strong');s.textContent=n;b.append(s,document.createTextNode(t==='admin'?'Controle administrativo':'Central Veltrix'));b.onclick=()=>detail(n,t);$('grid').append(b)}}async function get(path){if(!api)throw Error('Configure a API privada primeiro.');let r=await fetch(api+path,{credentials:'include'});if(!r.ok)throw Error('API indisponível ou acesso não autorizado ('+r.status+').');return r.json()}async function detail(n,t){let d=$('detail');d.hidden=false;d.replaceChildren();let h=document.createElement('h2');h.textContent=n;d.append(h);let p=document.createElement('p');d.append(p);if(t==='admin'&&!me?.admin){p.textContent='Acesso administrativo exige autenticação e autorização no servidor.';return}let routes={'Meu perfil':'/api/me','Passe Veltrix':'/api/pass'};if(!routes[n]){p.textContent='Integração pendente. Nenhuma operação real será executada nesta versão.';return}try{let v=await get(routes[n]);p.textContent=JSON.stringify(v,null,2);p.style.whiteSpace='pre-wrap'}catch(e){p.textContent=e.message}}document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));$('settings').onclick=()=>{let d=$('detail');d.hidden=false;d.replaceChildren();let i=document.createElement('input');i.placeholder='https://api.seudominio';i.value=api;let b=document.createElement('button');b.textContent='Salvar conexão';b.onclick=()=>{try{let u=new URL(i.value);if(u.protocol!=='https:')throw Error();api=u.origin;localStorage.setItem('veltrix_api',api);location.reload()}catch{alert('Informe uma URL HTTPS válida.')}};d.append(i,b)};$('login').onclick=()=>{if(!api)return alert('Configure a API privada.');location.href=api+'/login'};show('public');if(api)get('/api/me').then(v=>{me=v;$('status').textContent='Conectado: '+(v.name||'Discord');}).catch(()=>{});if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js');
+(() => {
+  'use strict';
+  const cfg = window.VELTRIX_CONFIG || {};
+  const apiBase = String(cfg.API_BASE_URL || '').replace(/\/$/, '');
+  const $ = (id) => document.getElementById(id);
+  const toast = (message) => {
+    const el = $('toast'); el.textContent = message; el.classList.add('show');
+    window.setTimeout(() => el.classList.remove('show'), 3200);
+  };
+  $('year').textContent = new Date().getFullYear();
+  const menu = $('mainNav');
+  $('menuToggle').addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    $('menuToggle').setAttribute('aria-expanded', String(open));
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+  const invite = String(cfg.DISCORD_INVITE_URL || '');
+  if (/^https:\/\/discord\.gg\/[A-Za-z0-9]+$/.test(invite) || /^https:\/\/discord\.com\/invite\/[A-Za-z0-9]+$/.test(invite)) {
+    $('discordInvite').href = invite; $('discordInvite').target = '_blank'; $('discordInvite').rel = 'noopener noreferrer';
+  } else {
+    $('discordInvite').addEventListener('click', e => { e.preventDefault(); toast('Link oficial do Discord ainda não configurado.'); });
+  }
+
+  const login = () => {
+    if (!apiBase || !/^https:\/\//.test(apiBase)) {
+      toast('Backend HTTPS ainda não configurado. O portal público continua disponível.');
+      return;
+    }
+    window.location.assign(apiBase + '/auth/login');
+  };
+  $('loginButton').addEventListener('click', e => { e.preventDefault(); login(); });
+  $('accountLogin').addEventListener('click', e => { e.preventDefault(); login(); });
+
+  async function refreshPublicStatus() {
+    if (!apiBase) return;
+    try {
+      const response = await fetch(apiBase + '/api/public/status', { method: 'GET', headers: { 'Accept': 'application/json' }, cache: 'no-store', credentials: 'omit' });
+      if (!response.ok) throw new Error('status ' + response.status);
+      const data = await response.json();
+      const online = data.server_online === true;
+      $('serverState').textContent = online ? 'ONLINE' : (data.server_online === false ? 'OFFLINE' : 'INDISPONÍVEL');
+      $('heroStatus').innerHTML = 'STATUS DO SERVIDOR: <b>' + (online ? 'ONLINE' : (data.server_online === false ? 'OFFLINE' : 'INDISPONÍVEL')) + '</b>';
+      $('playersOnline').textContent = Number.isInteger(data.players_online) ? String(data.players_online) : '—';
+      $('serverAddress').textContent = typeof data.connect_address === 'string' && data.connect_address ? data.connect_address : 'NÃO DISPONÍVEL';
+      $('lastUpdate').textContent = new Date().toLocaleTimeString('pt-BR', {hour:'2-digit',minute:'2-digit'});
+      $('statusNote').textContent = 'Informações recebidas do backend Veltrix. Campos não fornecidos pela API permanecem indisponíveis.';
+    } catch (_) {
+      $('serverState').textContent = 'INDISPONÍVEL';
+      $('heroStatus').innerHTML = 'STATUS DO SERVIDOR: <b>INDISPONÍVEL</b>';
+      $('statusNote').textContent = 'Não foi possível consultar o backend. Nenhum status ou quantidade de jogadores foi presumido.';
+    }
+  }
+  refreshPublicStatus();
+  if (apiBase) window.setInterval(refreshPublicStatus, 60000);
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  }
+})();
